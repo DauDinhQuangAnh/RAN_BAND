@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAN BAND — Biên Hòa Memory Archive</title>
+    <meta
+      name="description"
+      content="Trang lưu giữ kỉ niệm, ảnh live show, phòng tập và setlist của RAN BAND tại Biên Hòa, Đồng Nai."
+    />
+    <meta property="og:title" content="RAN BAND — Biên Hòa Memory Archive" />
+    <meta
+      property="og:description"
+      content="Âm nhạc từ Biên Hòa — Lưu giữ từng khoảnh khắc đáng nhớ của band."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0e0c0a" />
+
+    <!-- Fonts: Fraunces (Editorial Display), Be Vietnam Pro (Vietnamese UI), JetBrains Mono (Tape/Timecodes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles/main.css" />
+    <script type="module" src="scripts/main.js"></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+    <!-- Subtle 35mm film grain overlay -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-logo" aria-label="Trang chủ RAN BAND">
+          <span class="vinyl-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2" opacity="0.6" />
+              <circle cx="16" cy="16" r="3.5" fill="var(--accent)" />
+            </svg>
+          </span>
+          <span class="brand-name" data-bind="band-name">RAN BAND</span>
+          <span class="brand-tag">BIÊN HÒA</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Mở menu điều hướng"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="primary-nav" class="site-nav" aria-label="Điều hướng chính">
+          <a href="#memories">Kỉ niệm</a>
+          <a href="#timeline">Hành trình</a>
+          <a href="#members">Thành viên</a>
+          <a href="#setlist" class="nav-cta">Nghe Setlist</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section id="top" class="hero">
+        <div class="hero-media">
+          <img
+            src="assets/images/hero-stage.jpg"
+            alt="RAN BAND biểu diễn trên sân khấu ấm ánh đèn tại Biên Hòa"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono" data-bind="band-meta">BIÊN HÒA, ĐỒNG NAI • EST. 2022</span>
+          </div>
+
+          <h1 class="hero-title" data-bind="band-tagline">
+            Âm nhạc từ Biên Hòa — Lưu giữ từng khoảnh khắc
+          </h1>
+
+          <p class="hero-desc" data-bind="band-desc">
+            Nơi gom nhặt những đêm tập muộn, những sân khấu nhỏ ven sông Đồng Nai và những bản nhạc chúng ta đã chơi cùng nhau.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#memories" class="btn btn-primary">
+              <span>Khám phá Kỉ niệm</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#setlist" class="btn btn-ghost">
+              <span>Nghe thử Setlist</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="stat-item">
+              <dt>Sân khấu</dt>
+              <dd class="mono">12+ Gigs</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Kho lưu trữ</dt>
+              <dd class="mono" id="memory-count">06 Kỉ niệm</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Thể loại</dt>
+              <dd class="mono">Indie • Acoustic</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Analog Tape Marquee -->
+      <div class="tape-strip" aria-hidden="true">
+        <div class="tape-track mono">
+          <span>PHỐ ĐI BỘ NGUYỄN VĂN TRỊ</span>
+          <span>•</span>
+          <span>CÙ LAO PHỐ ACOUSTIC</span>
+          <span>•</span>
+          <span>PHÒNG TẬP TÂN TIẾN</span>
+          <span>•</span>
+          <span>QUẢNG TRƯỜNG SÔNG PHỐ</span>
+          <span>•</span>
+          <span>CÔNG VIÊN BIÊN HÙNG</span>
+          <span>•</span>
+          <span>BIÊN HÒA INDIE NIGHT</span>
+          <span>•</span>
+          <span>PHỐ ĐI BỘ NGUYỄN VĂN TRỊ</span>
+          <span>•</span>
+          <span>CÙ LAO PHỐ ACOUSTIC</span>
+          <span>•</span>
+          <span>PHÒNG TẬP TÂN TIẾN</span>
+          <span>•</span>
+          <span>QUẢNG TRƯỜNG SÔNG PHỐ</span>
+          <span>•</span>
+        </div>
+      </div>
+
+      <!-- Memories Gallery Section -->
+      <section id="memories" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker mono">01 / PHOTO &amp; STORY ARCHIVE</p>
+              <h2 class="section-title">Khoảnh khắc đáng nhớ</h2>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Lọc kỉ niệm theo danh mục">
+              <button type="button" class="filter-btn is-active" data-filter="all">Tất cả</button>
+              <button type="button" class="filter-btn" data-filter="live">Live Show</button>
+              <button type="button" class="filter-btn" data-filter="rehearsal">Phòng Tập</button>
+              <button type="button" class="filter-btn" data-filter="acoustic">Acoustic</button>
+            </div>
+          </div>
+
+          <div id="memories-grid" class="memories-grid">
+            <!-- Rendered from scripts/data.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline Section -->
+      <section id="timeline" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker mono">02 / BAND JOURNEY</p>
+              <h2 class="section-title">Hành trình tại Biên Hòa</h2>
+            </div>
+            <p class="section-lead">
+              Từ buổi jam ngẫu hứng đầu tiên bên ly cà phê cho đến những đêm nhạc đứng chật kín khán giả.
+            </p>
+          </div>
+
+          <ol id="timeline-list" class="timeline-list">
+            <!-- Rendered from scripts/data.js -->
+          </ol>
+        </div>
+      </section>
+
+      <!-- Members Section -->
+      <section id="members" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker mono">03 / THE LINE-UP</p>
+              <h2 class="section-title">Đội hình của Band</h2>
+            </div>
+            <p class="section-lead">
+              Những người anh em cùng chung niềm đam mê âm thanh mộc mạc và sân khấu sống.
+            </p>
+          </div>
+
+          <div id="members-grid" class="members-grid">
+            <!-- Rendered from scripts/data.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Setlist / Audio Preview Section -->
+      <section id="setlist" class="section section-alt">
+        <div class="container setlist-layout">
+          <div class="setlist-intro reveal">
+            <p class="section-kicker mono">04 / SOUNDCHECK TAPE</p>
+            <h2 class="section-title">Setlist kỉ niệm</h2>
+            <p class="section-lead">
+              Những giai điệu gắn liền với các buổi tập và đêm diễn của nhóm. Bấm phát để nghe bản hòa âm gợi nhớ (hoặc gắn file <code>.mp3</code> thật của band trong <code>scripts/data.js</code>).
+            </p>
+
+            <div class="cassette-card" aria-live="polite">
+              <div class="cassette-top">
+                <span class="mono">SIDE A • BIÊN HÒA TAPE</span>
+                <span class="eq-bars" id="eq-bars" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+              <p class="cassette-now" id="now-playing-title">Chọn một bài để phát...</p>
+              <p class="cassette-meta mono" id="now-playing-meta">READY TO PLAY</p>
+            </div>
+          </div>
+
+          <div id="setlist-tracks" class="setlist-tracks">
+            <!-- Rendered from scripts/data.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="brand-name" data-bind="band-name">RAN BAND</p>
+          <p class="footer-note">
+            Lưu trữ kỉ niệm âm nhạc tại <span data-bind="band-city">Biên Hòa, Đồng Nai</span>.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#top">Lên đầu trang ↑</a>
+          <a href="#memories">Kỉ niệm</a>
+          <a href="#timeline">Hành trình</a>
+          <a href="#setlist">Setlist</a>
+        </div>
+      </div>
+      <div class="container footer-bottom mono">
+        <span>© <span id="current-year">2026</span> RAN BAND BIÊN HÒA</span>
+        <span>STATIC ARCHIVE • GITHUB + VERCEL READY</span>
+      </div>
+    </footer>
+
+    <!-- Native Modal Lightbox -->
+    <dialog id="memory-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-shell">
+        <button
+          type="button"
+          class="lightbox-close"
+          id="lightbox-close"
+          aria-label="Đóng hộp thoại xem ảnh"
+        >
+          ✕
+        </button>
+
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" />
+          <figcaption class="lightbox-caption">
+            <div class="lightbox-meta mono">
+              <span id="lightbox-category"></span>
+              <span>•</span>
+              <span id="lightbox-date"></span>
+              <span>•</span>
+              <span id="lightbox-location"></span>
+            </div>
+            <h3 id="lightbox-title"></h3>
+            <p id="lightbox-desc"></p>
+          </figcaption>
+        </figure>
+
+        <div class="lightbox-nav">
+          <button type="button" class="btn btn-ghost" id="lightbox-prev">← Trước</button>
+          <button type="button" class="btn btn-ghost" id="lightbox-next">Sau →</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
